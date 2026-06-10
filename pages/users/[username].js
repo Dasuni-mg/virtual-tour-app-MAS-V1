@@ -1,4 +1,4 @@
-import { withSSRContext } from "aws-amplify";
+import { withSSRContext } from "../../lib/localAmplify";
 import Home10 from "../../components/Home10";
 import { getCurrentUser, getUser } from "../../graphql/queries";
 
@@ -32,7 +32,10 @@ export async function getServerSideProps({ req, params }) {
       redirect: { destination: "/", permanent: true },
     };
   } catch (e) {
-    if (["The user is not authenticated"].includes(e))
+    if (
+      e?.message === "The user is not authenticated" ||
+      e?.name === "NotAuthorizedException"
+    )
       return {
         redirect: { destination: "/login", permanent: false },
       };

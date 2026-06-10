@@ -1,6 +1,6 @@
 import Contact from "../components/Contact";
 import React from "react";
-import { withSSRContext } from "aws-amplify";
+import { withSSRContext } from "../lib/localAmplify";
 import { getCurrentUser } from "../graphql/queries";
 
 export async function getServerSideProps({ req }) {
@@ -19,7 +19,10 @@ export async function getServerSideProps({ req }) {
       },
     };
   } catch (e) {
-    if (["The user is not authenticated"].includes(e))
+    if (
+      e?.message === "The user is not authenticated" ||
+      e?.name === "NotAuthorizedException"
+    )
       return {
         redirect: { destination: "/login", permanent: false },
       };

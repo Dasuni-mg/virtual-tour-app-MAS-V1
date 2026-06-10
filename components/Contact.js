@@ -1,4 +1,4 @@
-import { API, Auth } from "aws-amplify";
+import { API, Auth } from "../lib/localAmplify";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import { useState } from "react";

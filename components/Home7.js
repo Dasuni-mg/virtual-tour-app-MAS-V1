@@ -17,7 +17,7 @@ import { useRouter } from "next/router";
 import { DateTime } from "luxon";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { Dialog, Transition, Listbox } from "@headlessui/react";
-import { API } from "aws-amplify";
+import { API } from "../lib/localAmplify";
 import { deleteUser, toggleUser } from "../graphql/mutations";
 import { getAllUsers } from "../graphql/queries";
 import FormContainer from "./FormContainer";

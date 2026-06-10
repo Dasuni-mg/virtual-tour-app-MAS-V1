@@ -1,3 +1,4 @@
+const path = require("path");
 const cdkExports = require("./cdk-exports.json");
 
 /** @type {import('next').NextConfig} */
@@ -21,6 +22,13 @@ const nextConfig = {
       ],
     },
   ],
+  webpack: (config) => {
+    config.resolve.alias = {
+      ...(config.resolve.alias || {}),
+      "aws-amplify": path.resolve(__dirname, "lib/localAmplify.js"),
+    };
+    return config;
+  },
 };
 
 module.exports = nextConfig;

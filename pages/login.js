@@ -1,4 +1,4 @@
-import { Auth } from "aws-amplify";
+import { Auth } from "../lib/localAmplify";
 import Image from "next/image";
 import { useRouter } from "next/router";
 import { useState } from "react";
@@ -19,7 +19,8 @@ export default function Login() {
     try {
       const user = await Auth.signIn(username, password);
       if (user.challengeName === "NEW_PASSWORD_REQUIRED") return holdUser(user);
-      router.push("/");
+      await router.replace("/");
+      return;
     } catch (err) {
       if (err.name === "PasswordResetRequiredException")
         return holdForgotUser({ username });

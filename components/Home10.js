@@ -19,7 +19,7 @@ import {
 import { DateTime } from "luxon";
 import { Fragment, useState } from "react";
 import { Dialog, Transition } from "@headlessui/react";
-import { API } from "aws-amplify";
+import { API } from "../lib/localAmplify";
 import { deleteUser, toggleUser } from "../graphql/mutations";
 
 export default function Header({ user: userProp }) {

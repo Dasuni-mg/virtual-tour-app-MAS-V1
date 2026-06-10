@@ -7,7 +7,7 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import * as d3 from "d3";
 import { Fragment, useCallback, useEffect, useState } from "react";
-import { API } from "aws-amplify";
+import { API } from "../lib/localAmplify";
 import {
   getLatestRecord,
   getUserReport,

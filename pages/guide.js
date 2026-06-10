@@ -1,4 +1,4 @@
-import { withSSRContext } from "aws-amplify";
+import { withSSRContext } from "../lib/localAmplify";
 import VTGuide from "../components/VTGuide";
 import { getCurrentUser } from "../graphql/queries";
 
@@ -18,7 +18,10 @@ export async function getServerSideProps({ req, params }) {
       },
     };
   } catch (e) {
-    if (["The user is not authenticated"].includes(e))
+    if (
+      e?.message === "The user is not authenticated" ||
+      e?.name === "NotAuthorizedException"
+    )
       return {
         redirect: { destination: "/login", permanent: false },
       };

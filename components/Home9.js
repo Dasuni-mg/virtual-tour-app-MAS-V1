@@ -1,4 +1,4 @@
-import { API } from "aws-amplify";
+import { API } from "../lib/localAmplify";
 import { useRouter } from "next/router";
 import { Fragment, useState } from "react";
 import { createUser, editUser } from "../graphql/mutations";
